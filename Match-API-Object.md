@@ -14,6 +14,14 @@ On completion, this method returns an object with the properties:
 
 Once this method resolves, the move has been applied to the match and saved in the list of played moves.
 
+Example:
+````Javascript
+match.userTurn()
+  .then( (result) => {
+    if(!result.finished)
+      // play next move
+  })
+````
 ### abortUserTurn()
 
 Aborts a previous call to [`userTurn()`](#userTurn), causing this pending call to fail.
@@ -21,6 +29,24 @@ Aborts a previous call to [`userTurn()`](#userTurn), causing this pending call t
 Generally, there is no need to call this method since the actual user turn ends when the user completes the input. However, the function may be used in case for instance the user ran out of time.
 
 On completion, this method does not return any value.
+
+Example:
+````Javascript
+match.userTurn()
+  .then( (result) => {
+    // ...
+  })
+  .catch( (error) => {
+    // error should be "Aborted"
+  })
+
+setTimeout( () => {
+  match.abortUserTurn()
+    .catch( (error) => {
+      // userTurn probably already resolved
+    })
+}, 5000)
+````
 
 ### <a name="machineSearch"></a>machineSearch([options])
 
