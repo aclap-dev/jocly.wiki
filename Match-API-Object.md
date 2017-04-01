@@ -32,20 +32,18 @@ On completion, this method does not return any value.
 
 Example:
 ````Javascript
+var timer = setTimeout( () => {
+  match.abortUserTurn();
+}, 5000)
+
 match.userTurn()
   .then( (result) => {
+    clearTimeout(timer);
     // ...
   })
   .catch( (error) => {
     // error should be "Aborted"
   })
-
-setTimeout( () => {
-  match.abortUserTurn()
-    .catch( (error) => {
-      // userTurn probably already resolved
-    })
-}, 5000)
 ````
 
 ### <a name="machineSearch"></a>machineSearch([options])
