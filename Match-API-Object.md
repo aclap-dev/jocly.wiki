@@ -1,5 +1,24 @@
 This represents an instance of a running game, including all the moves that have been played to reach the current state.
 
+| Method | Description |
+| ------ | ----------- |
+| [`userTurn()`](#userTurn) | Requests the user to enter a move |
+| [`abortUserTurn()`](#abortUserTurn) | Aborts a previous call to [`userTurn()`](#userTurn), causing this pending call to fail |
+| [`machineSearch()`](#machineSearch) | Requests the best move from the artificial intelligence |
+| [`playMove()`](#playMove) | Applies a move to the match, running visual animations if any |
+| [`applyMove()`](#applyMove) | Applies a move to the match, without running visual animations if any |
+| [`attachElement()`](#attachElement) | Provides a user interface to the match through the given DOM element |
+| [`detachElement()`](#detachElement) | Detaches the match from a previously attached element |
+| [`setViewOptions()`](#setViewOptions) | Sets the options of the user interface |
+| [`getFinished()`](#getFinished) | Returns the current game ending status of the match |
+| [`getTurn()`](#getTurn) | Returns who is the player to play next move |
+| [`getMoveString()`](#getMoveString) | Returns a game-normalized string representing the given move |
+| [`rollback()`](#rollback) | Changes the match state to a previous situation |
+| [`save()`](#save) | Returns a string that represents the exact state of the match |
+| [`load()`](#load) | Sets the state of the match from a previous save |
+| [`copy()`](#copy) | Copies the state of the input match to the current object |
+| [`pickMove()`](#pickMove) | Returns the Jocly move best matching the given string |
+
 ### <a name="userTurn"><a>userTurn()
 
 Requests the user to enter a move.
@@ -22,7 +41,7 @@ match.userTurn()
       // play next move
   })
 ````
-### abortUserTurn()
+### a name="abortUserTurn"><a>abortUserTurn()
 
 Aborts a previous call to [`userTurn()`](#userTurn), causing this pending call to fail.
 
@@ -73,7 +92,7 @@ match.machineSearch()
 
 ### <a name="playMove"></a>playMove(move)
 
-applies a move to the match, running visual animations if any. 
+Applies a move to the match, running visual animations if any. 
 
 - `move`: the move to be played
 
@@ -96,7 +115,7 @@ match.machineSearch()
 
 ### <a name="applyMove"></a>applyMove(move)
 
-applies a move to the match, without running visual animations if any. 
+Applies a move to the match, without running visual animations if any. 
 
 - `move`: the move to be played
 
@@ -139,7 +158,7 @@ Jocly.createMatch('classic-chess',(match) => {
 
 ### <a name="detachElement"></a>detachElement()
 
-Detach the match from a previously attached element.
+Detaches the match from a previously attached element.
 
 The initial state of the element is restored. This method fails when used from node.js.
 
@@ -153,7 +172,7 @@ match.detachElement()
 
 ### <a name="setViewOptions"></a>setViewOptions(options)
 
-Set the options of the user interface.
+Sets the options of the user interface.
 
 - `options`: a javascript object with properties:
   * `skin`: the name of the view skin (as defined in the [[game view configuration]])
@@ -176,18 +195,166 @@ match.setViewOptions({
 
 ### <a name="getFinished"></a>getFinished()
 
+Returns the current game ending status of the match.
+
+The returned object has properties:
+- `finished`: a boolean indicating whether this move ended the game
+- `winner`: in case `finished` is `true`, this property indicates who won:
+  * `1`: player A (the first player in the game, i.e *White* in Chess)
+  * `-1`: player B (the second player, i.e *Black* in Chess)
+  * `2`: draw
+
+Example:
+````Javascript
+match.getFinished()
+  .then( (result) => {
+    if(result.finished)
+      switch(result.winner) {
+        case 1: alert("A wins"); break;
+        case -1: alert("B wins"); break;
+        case 2: alert("Draw"); break;
+      }
+  })
+````
+
 ### <a name="getTurn"></a>getTurn()
+
+Returns who is the player to play next move.
+
+The returned value can be:
+- `1`: next move must come from player A (i.e the user who made the first move in the match, e.g *White* at Chess)
+- `-1`: next move must come from player B (i.e the user who made the second move in the match, e.g *Black* at Chess)
+
+Example:
+````Javascript
+match.getTurn()
+  .then( (who) => {
+    if(who==1) {
+      // get move from player A
+    } else {
+      // get move from player B
+    }
+  })
+````
 
 ### <a name="getMoveString"></a>getMoveString(move)
 
+Returns a game-normalized string representing the given move.
+
+- `move`: a javascript object representing a Jocly move, or an array containing move objects
+
+Jocly moves returned by [`userTurn()`](#userTurn) or [`machineSearch()`](#machineSearch) are obscure objects, i.e their properties are game-dependant and should not be interpreted with the application. But many games have their own move notation, e.g in Chess, **e2-e4** means King's pawn moves 2 square ahead). The `getMoveString()` returns the game-normalized string value given a Jocly move object. 
+
+If the input parameter is an array of move objects, the return is an array of string-transformed moves transformed.
+
+Example:
+````Javascript
+match.machineSearch()
+  .then( (result) => {
+    match.getMoveString(result.move)
+      .then( (moveString) => {
+        console.info("Computer plays",moveString);
+      })
+    })
+  });
+````
+
 ### <a name="rollback"></a>rollback(index)
+
+Changes the match state to a previous situation.
+
+- `index`: an integer specifying a previous state. If `index` is positive (including 0), it represents the number of moves since the beginning of the match, `0` represents the initial state. If negative, `index` is the number of moves to step back, e.i `-1` steps back 1 move prior to the current state
+
+If the match is attached to an element, the user interface will display the new state of the board.
+
+Example:
+````Javascript
+match.rollback(-1)
+  .then( () => {
+    // we just cancelled the last move
+  });
+````
 
 ### <a name="save"></a>save()
 
+Returns a string that represents the exact state of the match.
+
+The returned string can be saved for a future call to [`load()`](#load).
+
+Example:
+````Javascript
+match.save()
+  .then( (matchData) => {
+    // save the object through whatever mean
+  });
+````
+
 ### <a name="load"></a>load(matchData)
+
+Sets the state of the match from a previous save.
+
+- `matchData`: a javascript object obtained from [`save()`](#save)
+
+Restores the state of the match when `matchData` was obtained from [`save()`](#save)
+
+Example:
+````Javascript
+var match_data;
+match.save()
+  .then( (matchData) => {
+    match_data = matchData;
+  });
+// then later
+match.load(match_data)
+  .then( () => {
+    // move on with restored state
+  });
+````
 
 ### <a name="copy"></a>copy(match)
 
+Copies the state of the input match to the current object.
+
+- `match`: an existing match object
+
+Changes the current match object to be exactly similar to the one passed as argument.
+
+Example:
+````Javascript
+match.copy(match1)
+  .then( () => {
+    // match state is now similar to match1's
+  });
+````
+
 ### <a name="destroy"></a>destroy()
 
+Frees all resources associated to the match.
+
+Once a match object is no longer needed, it is a good idea to destroy it explicitly instead of leaving the garbage collector doing the job for you. A good reason for doing this is that the match object may be attached to a WebGL context and those browser objects are limited (generally 16 contexts per tab), and shortage may cause other games not to display.
+
+Example:
+````Javascript
+match.destroy()
+  .then( () => {
+    // the match object has been freed
+  });
+````
+
 ### <a name="pickMove"></a>pickMove(moveString)
+
+Returns the Jocly move best matching the given string.
+
+- `moveString`: a string representing a move, obtained from an external engine or move history
+
+An external move source, like the output of a game engine or a PGN file, may provide strings representing moves. Those strings cannot be digested immediately by Jocly which requires game-dependant obscure objects. `pickMove()` returns the closest Jocly move object corresponding to the given string, amongst the possible moves in the current state. The method fails if no move was close enough to the input string or if ambiguities could not be resolved.
+
+Example:
+````Javascript
+// assuming match has been created from 'classic-chess'
+match.pickMove('e4')
+  .then( (move) => {
+    match.applyMove(move)
+      // ...
+  });
+````
