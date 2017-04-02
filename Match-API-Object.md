@@ -6,7 +6,7 @@ This represents an instance of a running game, including all the moves that have
 | [`abortUserTurn()`](#abortUserTurn) | Aborts a previous call to [`userTurn()`](#userTurn), causing this pending call to fail |
 | [`machineSearch()`](#machineSearch) | Requests the best move from the artificial intelligence |
 | [`playMove()`](#playMove) | Applies a move to the match, running visual animations if any |
-| [`applyMove()`](#applyMove) | Applies a move to the match, without running visual animations if any |
+| [`applyMove()`](#applyMove) | Applies a move to the match, without running visual animations |
 | [`attachElement()`](#attachElement) | Provides a user interface to the match through the given DOM element |
 | [`detachElement()`](#detachElement) | Detaches the match from a previously attached element |
 | [`setViewOptions()`](#setViewOptions) | Sets the options of the user interface |
@@ -113,7 +113,7 @@ match.machineSearch()
 
 ### <a name="applyMove"></a>applyMove(move)
 
-Applies a move to the match, without running visual animations if any. 
+Applies a move to the match, without running visual animations. 
 
 - `move`: the move to be played
 
