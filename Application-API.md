@@ -24,4 +24,4 @@ Jocly.listGames()
 ## API Objects
 
 - [[Jocly|Jocly API Object]]: access to the Jocly top-level features
-- [[Match]]: instance of a running game
+- [[Match|Match API Object]]: instance of a running game
