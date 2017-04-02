@@ -1,6 +1,17 @@
 This is the top level application API access.
 
-### `listGames()`
+| Method | Description |
+| ------ | ----------- |
+| [`listGames()`](#listGames) | Returns available games |
+| [`createMatch()`](#createMatch) | Creates a match to run |
+
+| Constant | Description |
+| ------ | ----------- |
+| `PLAYER_A` | Represents player A, the one who plays the first move (i.e *White* at Chess) |
+| `PLAYER_B` | Represents player B, the one who plays the second move (i.e *Black* at Chess) |
+| `DRAW` | Indicates a tie between users |
+
+### <a name="listGames"></a>`listGames()`
 
 Returns an object describing all available game types. The keys of the object are the game machine name, for instance `classic-chess` or `brazilian-draughts`, the corresponding value is an object with properties:
 
@@ -19,7 +30,7 @@ Jocly.listGames()
     }
   })
 ````
-### createMatch(gameName)
+### <a name="createMatch"></a>createMatch(gameName)
 
 Creates an instance of the specified game.
 
@@ -27,5 +38,12 @@ Creates an instance of the specified game.
 
 Returns the created [[Match|Match API Object]] object.
 
+Example:
+````Javascript
+Jocly.createMatch('classic-chess')
+  .then( (match) => {
+    // proceed with playing the match
+  })
+````
 
 
