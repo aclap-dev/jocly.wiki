@@ -18,6 +18,7 @@ This represents an instance of a running game, including all the moves that have
 | [`load()`](#load) | Sets the state of the match from a previous save |
 | [`copy()`](#copy) | Copies the state of the input match to the current object |
 | [`pickMove()`](#pickMove) | Returns the Jocly move best matching the given string |
+| [`otherPlayer()`](#otherPlayer) | Returns the player other than the one as input |
 
 ### <a name="userTurn"><a>userTurn()
 
