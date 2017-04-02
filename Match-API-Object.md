@@ -25,11 +25,7 @@ Requests the user to enter a move.
 
 On completion, this method returns an object with the properties:
 - `move`: the played move under the form of a javascript object. You should not try to interpret the properties in this object as they are completely dependant game implementation
-- `finished`: a boolean indicating whether this move ended the game
-- `winner`: in case `finished` is `true`, this property indicates who won:
-  * `1`: player A (the first player in the game, i.e *White* in Chess)
-  * `-1`: player B (the second player, i.e *Black* in Chess)
-  * `2`: draw
+- `finished`, `winner`: as described in [`getFinished()`](#getFinished)
 
 Once this method resolves, the move has been applied to the match and saved in the list of played moves.
 
@@ -98,7 +94,8 @@ Applies a move to the match, running visual animations if any.
 
 The method runs animations that may have been defined in the game implementation before resolving. If the move is not valid, the method rejects the returned promise.
 
-On completion, this method returns an object with the same properties as the ones from [`userTurn()`](#userTurn).
+Returns a javascript object describing the outcome of the move:
+- `finished`, `winner`: as described in [`getFinished()`](#getFinished)
 
 Example:
 ````Javascript
@@ -121,7 +118,8 @@ Applies a move to the match, without running visual animations if any.
 
 The method does not run animations that may have been defined in the game implementation before resolving. If the move is not valid, the method rejects the returned promise.
 
-On completion, this method returns an object with the same properties as the ones from [`userTurn()`](#userTurn).
+Returns a javascript object describing the outcome of the move:
+- `finished`, `winner`: as described in [`getFinished()`](#getFinished)
 
 Example:
 ````Javascript
