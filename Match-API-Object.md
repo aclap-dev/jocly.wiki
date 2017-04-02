@@ -198,20 +198,22 @@ Returns the current game ending status of the match.
 The returned object has properties:
 - `finished`: a boolean indicating whether this move ended the game
 - `winner`: in case `finished` is `true`, this property indicates who won:
-  * `1`: player A (the first player in the game, i.e *White* in Chess)
-  * `-1`: player B (the second player, i.e *Black* in Chess)
-  * `2`: draw
+  * `Jocly.PLAYER_A`: player A (the first player in the game, i.e *White* in Chess)
+  * `Jocly.PLAYER_B`: player B (the second player, i.e *Black* in Chess)
+  * `Jocly.DRAW`: draw
 
 Example:
 ````Javascript
 match.getFinished()
   .then( (result) => {
-    if(result.finished)
-      switch(result.winner) {
-        case 1: alert("A wins"); break;
-        case -1: alert("B wins"); break;
-        case 2: alert("Draw"); break;
-      }
+    if(result.finished) {
+      if(result.winner == Jocly.PLAYER_A)
+        alert("A wins");
+      else if(result.winner == Jocly.PLAYER_B)
+        alert("B wins");
+      else if(result.winner == Jocly.DRAW)
+        alert("Draw");
+    }
   })
 ````
 
@@ -220,8 +222,8 @@ match.getFinished()
 Returns who is the player to play next move.
 
 The returned value can be:
-- `1`: next move must come from player A (i.e the user who made the first move in the match, e.g *White* at Chess)
-- `-1`: next move must come from player B (i.e the user who made the second move in the match, e.g *Black* at Chess)
+- `Jocly.PLAYER_A`: next move must come from player A (i.e the user who made the first move in the match, e.g *White* at Chess)
+- `Jocly.PLAYER_B`: next move must come from player B (i.e the user who made the second move in the match, e.g *Black* at Chess)
 
 Example:
 ````Javascript
@@ -356,3 +358,22 @@ match.pickMove('e4')
       // ...
   });
 ````
+
+### <a name="otherPlayer"></a>otherPlayer(player)
+
+Returns the player other than the one as input.
+
+Given player is either `Jocly.PLAYER_A` or `Jocly.PLAYER_B`, returns the other player.
+
+Example:
+````Javascript
+match.getTurn()
+  .then( (player) => {
+    match.otherPlayer(player)
+      .then( (other) => {
+         // if player == Jocly.PLAYER_A then other == Jocly.PLAYER_B
+         // if player == Jocly.PLAYER_B then other == Jocly.PLAYER_A
+      })
+  });
+````
+
