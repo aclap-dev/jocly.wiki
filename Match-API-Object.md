@@ -19,6 +19,7 @@ This represents an instance of a running game, including all the moves that have
 | [`copy()`](#copy) | Copies the state of the input match to the current object |
 | [`pickMove()`](#pickMove) | Returns the Jocly move best matching the given string |
 | [`otherPlayer()`](#otherPlayer) | Returns the player other than the one as input |
+| [`getPlayedMoves()`](#getPlayedMoves) | Returns the moves played in the match |
 
 ### <a name="userTurn"><a>userTurn()
 
@@ -374,6 +375,23 @@ match.getTurn()
       .then( (other) => {
          // if player == Jocly.PLAYER_A then other == Jocly.PLAYER_B
          // if player == Jocly.PLAYER_B then other == Jocly.PLAYER_A
+      })
+  });
+````
+
+### <a name="getPlayedMoves"></a>getPlayedMoves()
+
+Returns the moves played in this match.
+
+The returned array returns Jocly obscure move objects.
+
+Example:
+````Javascript
+match.getPlayedMoves()
+  .then( (moves) => {
+    match.getMoveString(moves)
+      .then( (humanReadableMoves) => {
+        console.info("Moves played:",humanReadableMoves)
       })
   });
 ````
