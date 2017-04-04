@@ -17,7 +17,6 @@ This represents an instance of a running game, including all the moves that have
 | [`rollback()`](#rollback) | Changes the match state to a previous situation |
 | [`save()`](#save) | Returns a string that represents the exact state of the match |
 | [`load()`](#load) | Sets the state of the match from a previous save |
-| [`copy()`](#copy) | Copies the state of the input match to the current object |
 | [`pickMove()`](#pickMove) | Returns the Jocly move best matching the given string |
 | [`otherPlayer()`](#otherPlayer) | Returns the player other than the one as input |
 | [`getPlayedMoves()`](#getPlayedMoves) | Returns the moves played in the match |
@@ -49,7 +48,7 @@ match.userTurn()
 
 Aborts a previous call to [`userTurn()`](#userTurn), causing this pending call to fail.
 
-Generally, there is no need to call this method since the actual user turn ends when the user completes the input. However, the function may be used in case for instance the user ran out of time.
+cGenerally, there is no need to call this method since the actual user turn ends when the user completes the input. However, the function may be used in case for instance the user ran out of time.
 
 On completion, this method does not return any value.
 
@@ -367,24 +366,6 @@ match.save()
 match.load(match_data)
   .then( () => {
     // move on with restored state
-  });
-````
-
----
-
-### <a name="copy"></a>copy(match)
-
-Copies the state of the input match to the current object.
-
-- `match`: an existing match object
-
-Changes the current match object to be exactly similar to the one passed as argument.
-
-Example:
-````Javascript
-match.copy(match1)
-  .then( () => {
-    // match state is now similar to match1's
   });
 ````
 
