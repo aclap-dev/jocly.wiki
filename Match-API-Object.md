@@ -22,6 +22,8 @@ This represents an instance of a running game, including all the moves that have
 | [`otherPlayer()`](#otherPlayer) | Returns the player other than the one as input |
 | [`getPlayedMoves()`](#getPlayedMoves) | Returns the moves played in the match |
 
+---
+
 ### <a name="userTurn"><a>userTurn()
 
 Requests the user to enter a move.
@@ -40,6 +42,9 @@ match.userTurn()
       // play next move
   })
 ````
+
+---
+
 ### <a name="abortUserTurn"><a>abortUserTurn()
 
 Aborts a previous call to [`userTurn()`](#userTurn), causing this pending call to fail.
@@ -63,6 +68,8 @@ match.userTurn()
     // error should be "Aborted"
   })
 ````
+
+---
 
 ### <a name="machineSearch"></a>machineSearch([options])
 
@@ -89,6 +96,8 @@ match.machineSearch()
   })
 ````
 
+---
+
 ### a name="abortMachineSearch"><a>abortMachineSearch()
 
 Aborts a previous call to [`machineSearch()`](#machineSearch), causing this pending call to fail.
@@ -114,6 +123,8 @@ match.machineSearch()
   })
 ````
 
+---
+
 ### <a name="playMove"></a>playMove(move)
 
 Applies a move to the match, running visual animations if any. 
@@ -137,6 +148,8 @@ match.machineSearch()
       })
   })
 ````
+
+---
 
 ### <a name="applyMove"></a>applyMove(move)
 
@@ -162,6 +175,8 @@ match.machineSearch()
   })
 ````
 
+---
+
 ### <a name="attachElement"></a>attachElement(element [,options])
 
 Provides a user interface to the match through the given DOM element.
@@ -182,6 +197,8 @@ Jocly.createMatch('classic-chess',(match) => {
 })
 ````
 
+---
+
 ### <a name="detachElement"></a>detachElement()
 
 Detaches the match from a previously attached element.
@@ -195,6 +212,8 @@ match.detachElement()
   .then( () => {
   })
 ````
+
+---
 
 ### <a name="setViewOptions"></a>setViewOptions(options)
 
@@ -218,6 +237,8 @@ match.setViewOptions({
   .then( () => {
   })
 ````
+
+---
 
 ### <a name="getFinished"></a>getFinished()
 
@@ -245,6 +266,8 @@ match.getFinished()
   })
 ````
 
+---
+
 ### <a name="getTurn"></a>getTurn()
 
 Returns who is the player to play next move.
@@ -264,6 +287,8 @@ match.getTurn()
     }
   })
 ````
+
+---
 
 ### <a name="getMoveString"></a>getMoveString(move)
 
@@ -287,6 +312,8 @@ match.machineSearch()
   });
 ````
 
+---
+
 ### <a name="rollback"></a>rollback(index)
 
 Changes the match state to a previous situation.
@@ -303,6 +330,8 @@ match.rollback(-1)
   });
 ````
 
+---
+
 ### <a name="save"></a>save()
 
 Returns a string that represents the exact state of the match.
@@ -316,6 +345,8 @@ match.save()
     // save the object through whatever mean
   });
 ````
+
+---
 
 ### <a name="load"></a>load(matchData)
 
@@ -339,6 +370,8 @@ match.load(match_data)
   });
 ````
 
+---
+
 ### <a name="copy"></a>copy(match)
 
 Copies the state of the input match to the current object.
@@ -355,6 +388,8 @@ match.copy(match1)
   });
 ````
 
+---
+
 ### <a name="destroy"></a>destroy()
 
 Frees all resources associated to the match.
@@ -368,6 +403,8 @@ match.destroy()
     // the match object has been freed
   });
 ````
+
+---
 
 ### <a name="pickMove"></a>pickMove(moveString)
 
@@ -387,6 +424,8 @@ match.pickMove('e4')
   });
 ````
 
+---
+
 ### <a name="otherPlayer"></a>otherPlayer(player)
 
 Returns the player other than the one as input.
@@ -404,6 +443,8 @@ match.getTurn()
       })
   });
 ````
+
+---
 
 ### <a name="getPlayedMoves"></a>getPlayedMoves()
 
