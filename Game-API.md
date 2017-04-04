@@ -1,4 +1,4 @@
-The Game API is the way to create games that run on Jocly and benefit all the feature.
+The Game API is the way to create games that run on Jocly and benefit all the features.
 
 _**Important**_: at this time, only pure abstract strategy games (two-players, no random, no hidden information) can be implemented in Jocly.
 
