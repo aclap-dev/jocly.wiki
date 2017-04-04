@@ -40,7 +40,7 @@ match.userTurn()
       // play next move
   })
 ````
-### a name="abortUserTurn"><a>abortUserTurn()
+### <a name="abortUserTurn"><a>abortUserTurn()
 
 Aborts a previous call to [`userTurn()`](#userTurn), causing this pending call to fail.
 
