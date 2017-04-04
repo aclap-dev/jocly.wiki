@@ -98,7 +98,7 @@ match.machineSearch()
 
 ---
 
-### a name="abortMachineSearch"><a>abortMachineSearch()
+### <a name="abortMachineSearch"><a>abortMachineSearch()
 
 Aborts a previous call to [`machineSearch()`](#machineSearch), causing this pending call to fail.
 
