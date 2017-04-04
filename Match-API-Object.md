@@ -5,6 +5,7 @@ This represents an instance of a running game, including all the moves that have
 | [`userTurn()`](#userTurn) | Requests the user to enter a move |
 | [`abortUserTurn()`](#abortUserTurn) | Aborts a previous call to [`userTurn()`](#userTurn), causing this pending call to fail |
 | [`machineSearch()`](#machineSearch) | Requests the best move from the artificial intelligence |
+| [`abortMachineSearch()`](#abortMachineSearch) | Aborts a previous call to [`machineSearch()`](#machineSearch), causing this pending call to fail |
 | [`playMove()`](#playMove) | Applies a move to the match, running visual animations if any |
 | [`applyMove()`](#applyMove) | Applies a move to the match, without running visual animations |
 | [`attachElement()`](#attachElement) | Provides a user interface to the match through the given DOM element |
@@ -85,6 +86,31 @@ match.machineSearch()
           // proceed to next move
         }
       })
+  })
+````
+
+### a name="abortMachineSearch"><a>abortMachineSearch()
+
+Aborts a previous call to [`machineSearch()`](#machineSearch), causing this pending call to fail.
+
+One reason for aborting a machine search is for instance to change the artificial intelligence level. Since a given Match object can only run a single machine search at once, the previous search must be aborted before starting a new search.
+
+On completion, this method does not return any value.
+
+Example:
+````Javascript
+var timer = setTimeout( () => {
+  // abort the engine search if it did resolve within 1 second
+  match.abortMachineSearch();
+}, 1000)
+
+match.machineSearch()
+  .then( (result) => {
+    clearTimeout(timer);
+    // ...
+  })
+  .catch( (error) => {
+    // error should be "Aborted"
   })
 ````
 
