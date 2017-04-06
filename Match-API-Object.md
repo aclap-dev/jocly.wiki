@@ -11,6 +11,7 @@ This represents an instance of a running game, including all the moves that have
 | [`attachElement()`](#attachElement) | Provides a user interface to the match through the given DOM element |
 | [`detachElement()`](#detachElement) | Detaches the match from a previously attached element |
 | [`setViewOptions()`](#setViewOptions) | Sets the options of the user interface |
+| [`getViewOptions()`](#getViewOptions) | Returns the options of the user interface |
 | [`getFinished()`](#getFinished) | Returns the current game ending status of the match |
 | [`getTurn()`](#getTurn) | Returns who is the player to play next move |
 | [`getMoveString()`](#getMoveString) | Returns a game-normalized string representing the given move |
@@ -20,6 +21,7 @@ This represents an instance of a running game, including all the moves that have
 | [`pickMove()`](#pickMove) | Returns the Jocly move best matching the given string |
 | [`otherPlayer()`](#otherPlayer) | Returns the player other than the one as input |
 | [`getPlayedMoves()`](#getPlayedMoves) | Returns the moves played in the match |
+| [`getConfig()`](#getConfig) | Returns the game static configuration |
 
 ---
 
@@ -44,11 +46,13 @@ match.userTurn()
 
 ---
 
-### <a name="abortUserTurn"><a>abortUserTurn()
+### <a name="abortUserTurn"><a>abortUserTurn([failOnNotUserTurn])
 
 Aborts a previous call to [`userTurn()`](#userTurn), causing this pending call to fail.
 
-cGenerally, there is no need to call this method since the actual user turn ends when the user completes the input. However, the function may be used in case for instance the user ran out of time.
+- `failOnNotUserTurn`: normally, if you call `abortUserTurn()` while there is no user input in progress, the call resolves silently. If `failOnNotUserTurn` is set to `true`, the call is rejected.
+
+Generally, there is no need to call this method since the actual user turn ends when the user completes the input. However, the function may be used in case for instance the user ran out of time.
 
 On completion, this method does not return any value.
 
@@ -97,9 +101,11 @@ match.machineSearch()
 
 ---
 
-### <a name="abortMachineSearch"><a>abortMachineSearch()
+### <a name="abortMachineSearch"><a>abortMachineSearch([failOnNotMachineSearch])
 
 Aborts a previous call to [`machineSearch()`](#machineSearch), causing this pending call to fail.
+
+- `failOnNotMachineSearch`: normally, if you call `abortMachineSearch()` while there is no machine searching in progress, the call resolves silently. If `failOnNotMachineSearch` is set to `true`, the call is rejected.
 
 One reason for aborting a machine search is for instance to change the artificial intelligence level. Since a given Match object can only run a single machine search at once, the previous search must be aborted before starting a new search.
 
@@ -234,6 +240,24 @@ match.setViewOptions({
       sounds: false
     })
   .then( () => {
+  })
+````
+
+---
+
+### <a name="getViewOptions"></a>getViewOptions()
+
+Returns the options of the user interface.
+
+- `options`: see [`setViewOptions()`](#setViewOptions) for details on `options` properties. Some options may not be supported by a particular game implementation, for instance `autoComplete`, in this case, the property is not present in the object returned from `getViewOptions()`
+
+If the match is not attached to an element, the method fails. `setViewOptions` is not supported on node.js.
+
+Example:
+````Javascript
+match.getViewOptions()
+  .then( (options) => {
+    console.info("View options:",options);
   })
 ````
 
@@ -444,3 +468,31 @@ match.getPlayedMoves()
   });
 ````
 
+---
+
+### <a name="getConfig"></a>getConfig()
+
+Returns the configuration of the game.
+
+When a Jocly game is designed, it comes with a configuration object holding a number of properties. This configuration is not intended to be modified by the application. Some configuration properties are common to all Jocly games and some are game-specific. The later are not documented here and should only be used by applications dedicated to some particular games.
+
+The return object has properties:
+- `model`: configuration for the model (the game 'mechanic', not the user interface)
+  * `levels`: an array of level object. A level object can be passed as property `level` of the argument passed to [`machineSearch()`](#machineSearch) to specify the quality of the artificial intelligence. All level objects have a property `label` for displaying to the user.
+  * `title-en`: the human-readable name of the game (in English)
+- `view`: configuration for the view (the user interface)
+  * `skins`: an array of available skin objects. Each skin object has properties:
+    - `name`: the machine-name of the skin. This is the value to pass as property `skin` in [`setViewOptions()`](#setViewOptions)
+    - `title`: the human-readable name of the skin
+    - `3d`: a boolean indicating whether this skin uses WebGL
+  * `useAutoComplete`: a boolean indicating whether the game supports move auto-completion
+  * `useNotation`: a boolean indicating whether the game supports displaying notation
+  * `useShowMoves`: a boolean indicating whether the game supports showing available moves
+
+Example:
+````Javascript
+match.getConfig()
+  .then( (config) => {
+    console.info("Game is",config.model["title-en"])
+  });
+````
