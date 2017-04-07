@@ -23,6 +23,7 @@ This represents an instance of a running game, including all the moves that have
 | [`getPlayedMoves()`](#getPlayedMoves) | Returns the moves played in the match |
 | [`getConfig()`](#getConfig) | Returns the game static configuration |
 | [`viewAs()`](#viewAs) | Changes the player perspective of the board view |
+| [`viewControl()`](#viewControl) | Runs various secondary view features |
 
 ---
 
@@ -516,3 +517,20 @@ match.viewAs(Jocly.PLAYER_B)
     // the board is now viewed as per Player B (i.e *Black* at Chess) point of view
   });
 ````
+
+---
+
+### <a name="viewControl"></a>viewControl(command[, ...])
+
+Runs various secondary view features
+
+- `command`: a string representing the requested view action
+- `...`: depends on `command`
+
+Since this method addresses the view of the game (and not the model), it rejects when called in node.js or a from match that has not been attached to a DOM element.
+
+| Method | Description |
+| ------ | ----------- |
+| `enterAnaglyph` | When running a 3D skin, calling this command passes the view in [anaglyph](https://en.wikipedia.org/wiki/Anaglyph_3D) mode. It requires red-cyan glasses to view stereoscopic 3D effect |
+| `exitAnaglyph` | Exits the anaglyph mode that was initiated from `enterAnaglyph` |
+
