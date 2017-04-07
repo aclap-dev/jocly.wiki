@@ -22,6 +22,7 @@ This represents an instance of a running game, including all the moves that have
 | [`otherPlayer()`](#otherPlayer) | Returns the player other than the one as input |
 | [`getPlayedMoves()`](#getPlayedMoves) | Returns the moves played in the match |
 | [`getConfig()`](#getConfig) | Returns the game static configuration |
+| [`viewAs()`](#viewAs) | Changes the player perspective of the board view |
 
 ---
 
@@ -481,6 +482,7 @@ The return object has properties:
   * `levels`: an array of level object. A level object can be passed as property `level` of the argument passed to [`machineSearch()`](#machineSearch) to specify the quality of the artificial intelligence. All level objects have a property `label` for displaying to the user.
   * `title-en`: the human-readable name of the game (in English)
 - `view`: configuration for the view (the user interface)
+  * `switchable`: boolean indicating whether the board can be displayed from either player's point of view
   * `skins`: an array of available skin objects. Each skin object has properties:
     - `name`: the machine-name of the skin. This is the value to pass as property `skin` in [`setViewOptions()`](#setViewOptions)
     - `title`: the human-readable name of the skin
@@ -494,5 +496,23 @@ Example:
 match.getConfig()
   .then( (config) => {
     console.info("Game is",config.model["title-en"])
+  });
+````
+
+---
+
+### <a name="viewAs"></a>viewAs(player)
+
+Changes the player perspective of the board view.
+
+- `player`: either `Jocly.PLAYER_A` or `Jocly.PLAYER_B`
+
+Many games, but not all, offer the ability to see the board from either player point of view. Method `viewAs()` allows to choose which player'side to display the board. The method only has effect if parameter `config.view.switchable` obtained from [`getconfig()`](#getConfig) is `true`.
+
+Example:
+````Javascript
+match.viewAs(Jocly.PLAYER_B)
+  .then( () => {
+    // the board is now viewed as per Player B (i.e *Black* at Chess) point of view
   });
 ````
