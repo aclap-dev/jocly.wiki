@@ -189,7 +189,8 @@ match.machineSearch()
 Provides a user interface to the match through the given DOM element.
 
 - `element`: a DOM element (like a `DIV`) to attach the game to
-- `options`: see [`setViewOptions()`](#setViewOptions)
+- `options`: an optional object with properties:
+  * `viewOptions`: an optional object, as specified in [`setViewOptions()`](#setViewOptions)
 
 When a match has just been created from [[`Jocly.createMatch()`|Jocly API Object#createMatch]], it does not provide any user interface. `attachElement()` must be used to display the board and accept user input. Only one element can be attached to a match. When used from node.js, this method fails.
 
