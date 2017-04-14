@@ -4,12 +4,15 @@ This is the top level application API access.
 | ------ | ----------- |
 | [`listGames()`](#listGames) | Returns available games |
 | [`createMatch()`](#createMatch) | Creates a match to run |
+| [`getGameConfig()`](#getGameConfig) | Returns the configuration of a given game |
 
 | Constant | Description |
 | ------ | ----------- |
 | `PLAYER_A` | Represents player A, the one who plays the first move (i.e *White* at Chess) |
 | `PLAYER_B` | Represents player B, the one who plays the second move (i.e *Black* at Chess) |
 | `DRAW` | Indicates a tie between users |
+
+---
 
 ### <a name="listGames"></a>`listGames()`
 
@@ -30,6 +33,9 @@ Jocly.listGames()
     }
   })
 ````
+
+---
+
 ### <a name="createMatch"></a>createMatch(gameName)
 
 Creates an instance of the specified game.
@@ -45,5 +51,25 @@ Jocly.createMatch('classic-chess')
     // proceed with playing the match
   })
 ````
+
+---
+
+### <a name="getGameConfig"></a>getGameConfig(gameName)
+
+Returns the configuration of a given game.
+
+- `gameName`: the name of the game type. The list of all available game names can be obtained from a call to `listGames()`
+
+Note that if you have an instance of a [[Match|Match API Object]] object, you can also get this game configuration from [[Match.getConfig()|Match API Object#getConfig]]. Check [[Match.getConfig()|Match API Object#getConfig]] for details about the returned configuration object.
+
+Example:
+````Javascript
+Jocly.getGameConfig('classic-chess')
+  .then( (config) => {
+    console.info("Game configuration",config);
+  })
+````
+
+
 
 
