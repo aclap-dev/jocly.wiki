@@ -21,6 +21,7 @@ This represents an instance of a running game, including all the moves that have
 | [`pickMove()`](#pickMove) | Returns the Jocly move best matching the given string |
 | [`otherPlayer()`](#otherPlayer) | Returns the player other than the one as input |
 | [`getPlayedMoves()`](#getPlayedMoves) | Returns the moves played in the match |
+| [`getPossibleMoves()`](#getPossibleMoves) | Returns the moves that could currently be played |
 | [`getConfig()`](#getConfig) | Returns the game static configuration |
 | [`viewAs()`](#viewAs) | Changes the player perspective of the board view |
 | [`viewControl()`](#viewControl) | Runs various secondary view features |
@@ -467,6 +468,25 @@ match.getPlayedMoves()
     match.getMoveString(moves)
       .then( (humanReadableMoves) => {
         console.info("Moves played:",humanReadableMoves)
+      })
+  });
+````
+
+---
+
+### <a name="getPossibleMoves"></a>getPossibleMoves()
+
+Returns the moves that could currently be played.
+
+The returned array returns Jocly obscure move objects.
+
+Example:
+````Javascript
+match.getPossibleMoves()
+  .then( (moves) => {
+    match.getMoveString(moves)
+      .then( (humanReadableMoves) => {
+        console.info("You can play:",humanReadableMoves)
       })
   });
 ````
