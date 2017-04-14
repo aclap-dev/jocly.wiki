@@ -459,7 +459,7 @@ match.getTurn()
 
 Returns the moves played in this match.
 
-The returned array returns Jocly obscure move objects.
+The returned value is an array of Jocly obscure move objects.
 
 Example:
 ````Javascript
@@ -478,7 +478,7 @@ match.getPlayedMoves()
 
 Returns the moves that could currently be played.
 
-The returned array returns Jocly obscure move objects.
+The returned value is an array of Jocly obscure move objects.
 
 Example:
 ````Javascript
