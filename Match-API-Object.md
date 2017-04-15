@@ -234,6 +234,7 @@ Sets the options of the user interface.
   * `showMoves`: boolean, during user input, should possible moves displayed (if supported by the game implementation)
   * `sounds`: boolean, should sounds be played (if supported by the game implementation)
   * `autoComplete`: boolean, should moves automatically be completed during the user input if there is no choice left (if supported by the game implementation). Note that at least one user action (click) is required
+  * `anaglyph`: boolean, should the board be displayed in anaglyph mode (requires red/cyan glasses to view). This only works for 3D skins
   * `viewAs`: either `Jocly.PLAYER_A` or `Jocly.PLAYER_B`, which side the board is to be viewed from
 
 Only the parameters specified in `options` are updated. If the match is not attached to an element, the method fails. `setViewOptions` is not supported on node.js.
@@ -555,6 +556,6 @@ Since this method addresses the view of the game (and not the model), it rejects
 
 | Method | Description |
 | ------ | ----------- |
-| `enterAnaglyph` | When running a 3D skin, calling this command passes the view in [anaglyph](https://en.wikipedia.org/wiki/Anaglyph_3D) mode. It requires red-cyan glasses to view stereoscopic 3D effect |
-| `exitAnaglyph` | Exits the anaglyph mode that was initiated from `enterAnaglyph` |
+| `enterAnaglyph` | **Obsolete: use [`setViewOptions()`](#setViewOptions) to enter/exit anaglyph mode.** <br>When running a 3D skin, calling this command passes the view in [anaglyph](https://en.wikipedia.org/wiki/Anaglyph_3D) mode. It requires red-cyan glasses to view stereoscopic 3D effect |
+| `exitAnaglyph` | **Obsolete: use [`setViewOptions()`](#setViewOptions) to enter/exit anaglyph mode.** <br>Exits the anaglyph mode that was initiated from `enterAnaglyph` |
 
