@@ -234,6 +234,7 @@ Sets the options of the user interface.
   * `showMoves`: boolean, during user input, should possible moves displayed (if supported by the game implementation)
   * `sounds`: boolean, should sounds be played (if supported by the game implementation)
   * `autoComplete`: boolean, should moves automatically be completed during the user input if there is no choice left (if supported by the game implementation). Note that at least one user action (click) is required
+  * `viewAs`: either `Jocly.PLAYER_A` or `Jocly.PLAYER_B`, which side the board is to be viewed from
 
 Only the parameters specified in `options` are updated. If the match is not attached to an element, the method fails. `setViewOptions` is not supported on node.js.
 
@@ -524,6 +525,8 @@ match.getConfig()
 ---
 
 ### <a name="viewAs"></a>viewAs(player)
+
+> Warning: this method is now obsolete. Use [`setViewOptions()`](#setViewOptions) to switch the board view perspective. 
 
 Changes the player perspective of the board view.
 
