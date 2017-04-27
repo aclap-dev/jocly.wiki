@@ -25,6 +25,9 @@ This represents an instance of a running game, including all the moves that have
 | [`getConfig()`](#getConfig) | Returns the game static configuration |
 | [`viewAs()`](#viewAs) | Changes the player perspective of the board view |
 | [`viewControl()`](#viewControl) | Runs various secondary view features |
+| [`resetView()`](#resetView) | Stop animations in progress and redisplay the board if necessary |
+| [`getBoardState()`](#getBoardState) | Returns a representation of the current state of the board |
+| [`getInitialBoardState()`](#getInitialBoardState) | Returns a representation of the initial state of the board |
 
 ---
 
@@ -319,11 +322,12 @@ match.getTurn()
 
 ---
 
-### <a name="getMoveString"></a>getMoveString(move)
+### <a name="getMoveString"></a>getMoveString(move[, format])
 
 Returns a game-normalized string representing the given move.
 
 - `move`: a javascript object representing a Jocly move, or an array containing move objects
+- `format`: a game-dependent optional string defining the desired format
 
 Jocly moves returned by [`userTurn()`](#userTurn) or [`machineSearch()`](#machineSearch) are obscure objects, i.e their properties are game-dependant and should not be interpreted with the application. But many games have their own move notation, e.g in Chess, **e2-e4** means King's pawn moves 2 square ahead). The `getMoveString()` returns the game-normalized string value given a Jocly move object. 
 
@@ -559,3 +563,36 @@ Since this method addresses the view of the game (and not the model), it rejects
 | `enterAnaglyph` | **Obsolete: use [`setViewOptions()`](#setViewOptions) to enter/exit anaglyph mode.** <br>When running a 3D skin, calling this command passes the view in [anaglyph](https://en.wikipedia.org/wiki/Anaglyph_3D) mode. It requires red-cyan glasses to view stereoscopic 3D effect |
 | `exitAnaglyph` | **Obsolete: use [`setViewOptions()`](#setViewOptions) to enter/exit anaglyph mode.** <br>Exits the anaglyph mode that was initiated from `enterAnaglyph` |
 
+---
+
+### <a name="resetView"></a>resetView([force])
+
+Stop animations in progress and redisplay the board if necessary
+
+- `force`: if `true`, the board is redisplay even if there were no animation in progress
+
+This method is used to reset the view by stopping all running animations. This is useful for instance if you are executing a [playMove()](#playMove) and need to abort the operation without leaving an unclean board display.
+
+---
+
+### <a name="getBoardState"></a>getBoardState([format])
+
+Returns a representation of the current state of the board
+
+- `format`: a game-dependent optional string representing the state of the board
+
+This method can be used to generate a static board snapshot. For instance, in Chess, it can be used to obtain a [FEN](https://en.wikipedia.org/wiki/Forsyth%E2%80%93Edwards_Notation) representation for a game engine protocol or to save to a [PGN](https://en.wikipedia.org/wiki/Portable_Game_Notation) file.
+
+---
+
+### <a name="getInitialBoardState"></a>getInitialBoardState([format])
+
+Returns a representation of the initial state of the board
+
+- `format`: a game-dependent optional string representing the state of the board
+
+The returned object has properties:
+- `turn`: either `Jocly.PLAYER_A` or `Jocly.PLAYER_B`, the first player to move
+- `boardState`: a string representing the board state
+
+In general, a Jocly Match object is only defined by the moves that have been played since the beginning, assuming we started from a standard position. However, it may happen that a match is defined by a given initial position and a list of moves. This is the case for instance when the Match object is built from a [PGN](https://en.wikipedia.org/wiki/Portable_Game_Notation) file containing a [FEN](https://en.wikipedia.org/wiki/Forsyth%E2%80%93Edwards_Notation) tag.
