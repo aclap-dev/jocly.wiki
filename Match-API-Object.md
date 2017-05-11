@@ -563,7 +563,8 @@ Since this method addresses the view of the game (and not the model), it rejects
 | `enterAnaglyph` | **Obsolete: use [`setViewOptions()`](#setViewOptions) to enter/exit anaglyph mode.** <br>When running a 3D skin, calling this command passes the view in [anaglyph](https://en.wikipedia.org/wiki/Anaglyph_3D) mode. It requires red-cyan glasses to view stereoscopic 3D effect |
 | `exitAnaglyph` | **Obsolete: use [`setViewOptions()`](#setViewOptions) to enter/exit anaglyph mode.** <br>Exits the anaglyph mode that was initiated from `enterAnaglyph` |
 | `setPanorama` | set a 360 image to surround the scene or replace the existing image. The argument is an object containing property `pictureUrl`, the URL of a 360 image, or `pictureData`, the data URL of a 360 image, or none of these, in this case the current panorama image is removed. Use property `rotate` to specify the rotation angle in degrees around the vertical axis |
-| `stopAnimations` | abort any animation in progress |
+| `stopAnimations` | aborts any animation in progress |
+| `takeSnapshot` | returns the current board view as a PNG image, under *base64* data URL format |
 
 ---
 
