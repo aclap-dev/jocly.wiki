@@ -558,13 +558,23 @@ Runs various secondary view features
 
 Since this method addresses the view of the game (and not the model), it rejects when called in node.js or a from match that has not been attached to a DOM element.
 
-| Method | Description |
-| ------ | ----------- |
-| `enterAnaglyph` | **Obsolete: use [`setViewOptions()`](#setViewOptions) to enter/exit anaglyph mode.** <br>When running a 3D skin, calling this command passes the view in [anaglyph](https://en.wikipedia.org/wiki/Anaglyph_3D) mode. It requires red-cyan glasses to view stereoscopic 3D effect |
-| `exitAnaglyph` | **Obsolete: use [`setViewOptions()`](#setViewOptions) to enter/exit anaglyph mode.** <br>Exits the anaglyph mode that was initiated from `enterAnaglyph` |
-| `setPanorama` | set a 360 image to surround the scene or replace the existing image. The argument is an object containing property `pictureUrl`, the URL of a 360 image, or `pictureData`, the data URL of a 360 image, or none of these, in this case the current panorama image is removed. Use property `rotate` to specify the rotation angle in degrees around the vertical axis |
-| `stopAnimations` | aborts any animation in progress |
-| `takeSnapshot` | returns the current board view as a PNG image, under *base64* data URL format |
+Available commands:
+
+- `enterAnaglyph`: **Obsolete: use [`setViewOptions()`](#setViewOptions) to enter/exit anaglyph mode.** <br>When running a 3D skin, calling this command passes the view in [anaglyph](https://en.wikipedia.org/wiki/Anaglyph_3D) mode. It requires red-cyan glasses to view stereoscopic 3D effect 
+- `exitAnaglyph`: **Obsolete: use [`setViewOptions()`](#setViewOptions) to enter/exit anaglyph mode.** <br>Exits the anaglyph mode that was initiated from `enterAnaglyph` 
+- `setPanorama`: set a 360 image to surround the scene or replace the existing image. The argument is an object containing property `pictureUrl`, the URL of a 360 image, or `pictureData`, the data URL of a 360 image, or none of these, in this case the current panorama image is removed. Use property `rotate` to specify the rotation angle in degrees around the vertical axis 
+- `stopAnimations`: aborts any animation in progress
+- `takeSnapshot`: returns the current board view as a PNG image, under *base64* data URL format
+- `getCamera`: returns the current camera position and target
+- `setCamera`: various camera operations. The argument is an object containing property `type` that defines the operation:
+  * `move`: change the camera position and/or target. The argument must have properties:
+    + `camera`: an object with properties `x`, `y`, `z`, `targetX`, `targetY` and `targetZ`, as returned by `viewControl("getCamera")`
+    + `speed: the number of seconds to perform the movement (default is `0`, i.e instant change)
+    + `smooth`: the *R* parameter in [Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) (default `0.001`)
+  * `spin`: spin around the vertical axis of the camera target (generally the center of the board)
+    + `direction`: either `cw` (clockwise) or `ccw` (counter-clockwise)
+    + `speed`: the time in seconds for an entire spin (default is `30`)
+  * `stop`: stop immediately any `move` or `spin` operation in progress
 
 ---
 
